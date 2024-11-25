@@ -1,16 +1,19 @@
 ## Intro
 
-authentication and access control within the Spring ecosystem
-
-Principal: Represents the currently authenticated user in a Spring Security context.
-
-Security Context: Holds the authentication details
+* Spring security is framework for authentication and access control within the Spring ecosystem
+and providing both authentication and authorization.
+* Spring security is based on filter chain, so it's better if we can understand spring filter/interceptor first
+  https://github.com/helenhash/spring-filter-interceptor/wiki/Filter-and-Interceptor
+* In this post, I introduce the flow of authentication with JWT and demonstration the configuration. Moreover, some deep understanding about architecture and how does it work behind the scence.
 
 ## Authentication
+verifying the identity of a user
 
-* In-memory authentication
-* Database authentication
-* JWT authentication: Uses JSON Web Tokens for stateless authentication in microservices or REST APIs.
+Stateful vs Stateless ?
+
+![img_3.png](img_3.png)
+
+JWT authentication: Uses JSON Web Tokens for stateless authentication in microservices or REST APIs.
 
 ### JWT Flow
 
@@ -30,7 +33,8 @@ then Base64Url encoded
 
 * Signature: encoded header, the encoded payload, a secret, the algorithm specified in the header, and sign that
 
-Note: 
+**Note:** 
+
 + secret should be stored securely
 + You also should not store sensitive session data in browser storage due to lack of security.
 + But, If the JWT contains the necessary data, the need to query the database for certain operations may be reduced
@@ -87,3 +91,10 @@ https://www.toptal.com/spring/spring-security-tutorial
 
 https://200lab.io/blog/co-che-hoat-dong-cua-spring-security/?srsltid=AfmBOorVINyRCaOJdJP468JBgMLw4_ZnVpM8dNNWGz1mqCyB55xu8KIC
 
+How does it work ?
+
+![img_2.png](img_2.png)
+
+Principal: Represents the currently authenticated user in a Spring Security context.
+
+Security Context: Holds the authentication details
